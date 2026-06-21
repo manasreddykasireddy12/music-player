@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus - AI Music Player 2030</title>
+    <link rel="stylesheet" href="fig.css">
+</head>
+<body>
+    <!-- Background Canvas for Effects -->
+    <canvas id="backgroundCanvas"></canvas>
+    <div id="particleContainer" class="particle-container"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg viewBox="0 0 40 40" class="logo-icon">
+                        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M20 10 Q 28 16 28 20 Q 28 24 20 30 Q 12 24 12 20 Q 12 16 20 10" fill="currentColor"/>
+                    </svg>
+                    <span class="logo-text">NEXUS</span>
+                </div>
+                <button class="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="home">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 13h2v8H3zm4-8h2v16H7zm4-2h2v18h-2zm4 4h2v14h-2zm4-2h2v16h-2z"/></svg>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item" data-section="search">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    <span>Search</span>
+                </a>
+                <a href="#" class="nav-item" data-section="explore">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                    <span>Explore</span>
+                </a>
+                <a href="#" class="nav-item" data-section="liked">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7 3c1.74 0 3.41.81 4.5 2.09C13.59 3.81 15.26 3 17 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <span>Liked Songs</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-playlists">
+                <h3>Playlists</h3>
+                <div class="playlists-list" id="playlistsList">
+                    <a href="#" class="playlist-item" data-playlist="night-drive">Night Drive</a>
+                    <a href="#" class="playlist-item" data-playlist="chill-vibes">Chill Vibes</a>
+                    <a href="#" class="playlist-item" data-playlist="workout">Workout Beast</a>
+                    <a href="#" class="playlist-item" data-playlist="romantic">Romantic Hits</a>
+                    <a href="#" class="playlist-item" data-playlist="edm">EDM Rush</a>
+                    <a href="#" class="playlist-item" data-playlist="trending">Trending Now</a>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="settings-btn">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.64l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.22-.07.49.12.64l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.64l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.49-.12-.64l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                    <span>Settings</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <section id="search-section" class="search-section">
+                <div class="search-container">
+                    <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    <input type="text" id="searchInput" placeholder="Search songs, artists, playlists..." class="search-input">
+                    <div class="search-suggestions" id="searchSuggestions"></div>
+                </div>
+            </section>
+
+            <!-- Home Section -->
+            <section id="home-section" class="content-section active">
+                <!-- Now Playing -->
+                <div class="now-playing">
+                    <h2>Now Playing</h2>
+                    <div class="player-card">
+                        <div class="album-art">
+                            <div class="album-image" id="albumImage">
+                                <div class="visualizer">
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                </div>
+                            </div>
+                            <div class="album-glow"></div>
+                        </div>
+
+                        <div class="song-info">
+                            <h1 id="songTitle">Select a Song</h1>
+                            <p id="artistName">Artist Name</p>
+                        </div>
+
+                        <!-- Lyrics Panel -->
+                        <div class="lyrics-panel" id="lyricsPanel">
+                            <div class="lyrics-content" id="lyricsContent">
+                                <p class="lyric">♪ Select a song to view lyrics ♪</p>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="progress-container">
+                            <span id="currentTime">0:00</span>
+                            <input type="range" id="progressBar" class="progress-bar" min="0" max="100" value="0">
+                            <span id="duration">0:00</span>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="player-controls">
+                            <button class="control-btn shuffle-btn" id="shuffleBtn">
+                                <svg viewBox="0 0 24 24"><path d="M10.59 9.38L6.5 5.29 8 3.83 14.17 10l-6.17 6.17-1.41-1.41 4.09-4.09zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.04 20 9.09V4z"/></svg>
+                            </button>
+                            <button class="control-btn prev-btn" id="prevBtn">
+                                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                            </button>
+                            <button class="control-btn play-btn" id="playBtn">
+                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </button>
+                            <button class="control-btn next-btn" id="nextBtn">
+                                <svg viewBox="0 0 24 24"><path d="M16 18h2V6h-2zm-11-7l8.5-6v12z"/></svg>
+                            </button>
+                            <button class="control-btn repeat-btn" id="repeatBtn">
+                                <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+                            </button>
+                        </div>
+
+                        <!-- Volume Control -->
+                        <div class="volume-container">
+                            <svg class="volume-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.26 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                            <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="70">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommended Section -->
+                <div class="recommended-section">
+                    <h2>Recommended For You</h2>
+                    <div class="songs-grid" id="recommendedSongs"></div>
+                </div>
+
+                <!-- Trending Section -->
+                <div class="trending-section">
+                    <h2>Trending Now</h2>
+                    <div class="songs-grid" id="trendingSongs"></div>
+                </div>
+            </section>
+
+            <!-- Explore Section -->
+            <section id="explore-section" class="content-section">
+                <div class="explore-header">
+                    <h2>Explore Playlists</h2>
+                </div>
+                <div class="playlists-grid" id="playlistsGrid"></div>
+            </section>
+
+            <!-- Liked Songs Section -->
+            <section id="liked-section" class="content-section">
+                <div class="liked-header">
+                    <h2>♥ Liked Songs</h2>
+                </div>
+                <div class="songs-list" id="likedSongsList"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audioPlayer" crossorigin="anonymous"></audio>
+
+    <script src="fig.js"></script>
+</body>
+</html>
