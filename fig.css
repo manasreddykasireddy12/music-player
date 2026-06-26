@@ -893,7 +893,6 @@ body {
     transition: var(--transition);
     overflow: hidden;
     position: relative;
-    group: "song-card" / contents;
 }
 
 .song-card::before {

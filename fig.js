@@ -21,15 +21,237 @@ const state = {
 // MOCK SONG DATABASE
 // ========================================
 
+// ========================================
+// SONG DATABASE (REAL AUDIO + IMAGES)
+// ========================================
+
 const songs = [
-    { id: 1, title: 'Neon Dreams', artist: 'Synthwave Vision', mood: 'chill', lyrics: ['♪ In the neon lights...', '♪ City never sleeps...', '♪ Dreaming in colors...', '♪ Electric nights...'] },
-    { id: 2, title: 'Cosmic Journey', artist: 'Space Travelers', mood: 'romantic', lyrics: ['♪ Among the stars...', '♪ Floating through space...', '♪ Infinite horizons...', '♪ Together we fly...'] },
-    { id: 3, title: 'Beat Drop Fever', artist: 'EDM Masters', mood: 'edm', lyrics: ['♪ Bass is rising...', '♪ Feel the energy...', '♪ Drop it down...', '♪ Dance all night...'] },
-    { id: 4, title: 'Rainy Day Blues', artist: 'Jazz Collective', mood: 'sad', lyrics: ['♪ Rain on the window...', '♪ Melancholy plays...', '♪ Tears of the sky...', '♪ Gentle reflections...'] },
-    { id: 5, title: 'Fire & Passion', artist: 'Rock Thunder', mood: 'aggressive', lyrics: ['♪ Burning desire...', '♪ Thunder roars...', '♪ Break the chains...', '♪ Rise and conquer...'] },
-    { id: 6, title: 'Midnight Drive', artist: 'Synthwave Vision', mood: 'chill', lyrics: ['♪ Driving through the city...', '♪ Midnight vibes...', '♪ Neon reflections...', '♪ Lost in the music...'] },
-    { id: 7, title: 'Summer Vibes', artist: 'Tropical Beats', mood: 'chill', lyrics: ['♪ Sun is shining...', '♪ Ocean waves...', '♪ Paradise found...', '♪ Golden hours...'] },
-    { id: 8, title: 'Love in Air', artist: 'Romance Lane', mood: 'romantic', lyrics: ['♪ Your smile shines bright...', '♪ Heart beating fast...', '♪ Love in the air...', '♪ Forever with you...'] },
+
+{
+id:1,
+title:'Blinding Lights',
+artist:'The Weeknd',
+mood:'edm',
+audio:'blinding_lights.mp3',
+image:'images/blinding_lights.jpg',
+lyrics:[
+'♪ I said ooh...',
+'♪ I am blinded by the lights...',
+'♪ No I cannot sleep...',
+'♪ Until I feel your touch...'
+]
+},
+
+{
+id:2,
+title:'Shape of You',
+artist:'Ed Sheeran',
+mood:'romantic',
+audio:'Shape of _you.mp3',
+image:'images/shape_of_you.jpg',
+lyrics:[
+'♪ The club is not the best place...',
+'♪ Shape of you...',
+'♪ We push and pull...',
+'♪ Discovering something brand new...'
+]
+},
+
+{
+id:3,
+title:'Perfect',
+artist:'Ed Sheeran',
+mood:'romantic',
+audio:'perfect.mp3',
+image:'images/perfect.jpg',
+lyrics:[
+'♪ Dancing in the dark...',
+'♪ Barefoot on the grass...',
+'♪ Darling you look perfect...',
+'♪ Tonight...'
+]
+},
+
+{
+id:4,
+title:'Heat Waves',
+artist:'Glass Animals',
+mood:'chill',
+audio:'heat waves.mp3',
+image:'images/heat_waves.jpg',
+lyrics:[
+'♪ Sometimes all I think about...',
+'♪ Late nights...',
+'♪ Heat waves...',
+'♪ Been faking me out...'
+]
+},
+
+{
+id:5,
+title:'Until I Found You',
+artist:'Stephen Sanchez',
+mood:'romantic',
+audio:'until i found u .mp3',
+image:'images/until_i_found_you.jpg',
+lyrics:[
+'♪ Heaven...',
+'♪ When I held you again...',
+'♪ Until I found you...',
+'♪ My love...'
+]
+},
+
+{
+id:6,
+title:'Starboy',
+artist:'The Weeknd',
+mood:'edm',
+audio:'starboy.mp3',
+image:'images/starboy.jpg',
+lyrics:[
+'♪ Look what you have done...',
+'♪ I am a starboy...',
+'♪ Every day...',
+'♪ New adventure...'
+]
+},
+
+{
+id:7,
+title:'Levitating',
+artist:'Dua Lipa',
+mood:'edm',
+audio:'songs/levitating.mp3',
+image:'images/levitating.jpg',
+lyrics:[
+'♪ You want me...',
+'♪ I got you...',
+'♪ Levitating...',
+'♪ Dancing away...'
+]
+},
+
+{
+id:8,
+title:'As It Was',
+artist:'Harry Styles',
+mood:'sad',
+audio:'songs/as_it_was.mp3',
+image:'images/as_it_was.jpg',
+lyrics:[
+'♪ In this world...',
+'♪ It is not the same...',
+'♪ As it was...',
+'♪ Holdin me back...'
+]
+},
+
+{
+id:9,
+title:'Stay',
+artist:'The Kid LAROI',
+mood:'chill',
+audio:'songs/stay.mp3',
+image:'images/stay.jpg',
+lyrics:[
+'♪ I do the same thing...',
+'♪ Stay...',
+'♪ I need you...',
+'♪ Around me...'
+]
+},
+
+{
+id:10,
+title:'Calm Down',
+artist:'Rema',
+mood:'chill',
+audio:'songs/calm_down.mp3',
+image:'images/calm_down.jpg',
+lyrics:[
+'♪ Baby calm down...',
+'♪ Girl this your body...',
+'♪ Move around...',
+'♪ Slowly...'
+]
+},
+
+{
+id:11,
+title:'Night Changes',
+artist:'One Direction',
+mood:'romantic',
+audio:'songs/night_changes.mp3',
+image:'images/night_changes.jpg',
+lyrics:[
+'♪ Going out tonight...',
+'♪ Changes into something...',
+'♪ Beautiful...',
+'♪ Night changes...'
+]
+},
+
+{
+id:12,
+title:'Believer',
+artist:'Imagine Dragons',
+mood:'aggressive',
+audio:'songs/believer.mp3',
+image:'images/believer.jpg',
+lyrics:[
+'♪ Pain...',
+'♪ You made me...',
+'♪ Believer...',
+'♪ Fly...'
+]
+},
+
+{
+id:13,
+title:'Lovely',
+artist:'Billie Eilish',
+mood:'sad',
+audio:'songs/lovely.mp3',
+image:'images/lovely.jpg',
+lyrics:[
+'♪ Is not it lovely...',
+'♪ Alone...',
+'♪ Heart made of glass...',
+'♪ My mind of stone...'
+]
+},
+
+{
+id:14,
+title:'Sunflower',
+artist:'Post Malone',
+mood:'chill',
+audio:'songs/sunflower.mp3',
+image:'images/sunflower.jpg',
+lyrics:[
+'♪ You are a sunflower...',
+'♪ I think your love...',
+'♪ Would be too much...',
+'♪ For me...'
+]
+},
+
+{
+id:15,
+title:'Golden Hour',
+artist:'JVKE',
+mood:'romantic',
+audio:'songs/golden_hour.mp3',
+image:'images/golden_hour.jpg',
+lyrics:[
+'♪ It was just two lovers...',
+'♪ Sitting in the car...',
+'♪ Golden hour...',
+'♪ Forever...'
+]
+}
+
 ];
 
 const playlists = [
@@ -153,24 +375,69 @@ function togglePlay() {
     updatePlayButton();
 }
 
-function nextSong() {
-    if (state.isShuffle) {
-        state.currentSongIndex = Math.floor(Math.random() * songs.length);
-    } else {
-        state.currentSongIndex = (state.currentSongIndex + 1) % songs.length;
-    }
-    loadCurrentSong();
-    if (state.isPlaying) {
-        audioPlayer.play();
-    }
+function nextSong(){
+
+if(
+state.isShuffle
+){
+
+state.currentSongIndex=
+
+Math.floor(
+Math.random()
+*
+songs.length
+);
+
+}
+else{
+
+state.currentSongIndex=
+
+(
+state.currentSongIndex
++
+1
+)
+
+%
+songs.length;
+
 }
 
-function previousSong() {
-    state.currentSongIndex = (state.currentSongIndex - 1 + songs.length) % songs.length;
-    loadCurrentSong();
-    if (state.isPlaying) {
-        audioPlayer.play();
-    }
+loadCurrentSong();
+
+audioPlayer.play();
+
+state.isPlaying=true;
+
+updatePlayButton();
+
+}
+
+function previousSong(){
+
+state.currentSongIndex=
+
+(
+state.currentSongIndex
+-
+1
++
+songs.length
+)
+
+%
+songs.length;
+
+loadCurrentSong();
+
+audioPlayer.play();
+
+state.isPlaying=true;
+
+updatePlayButton();
+
 }
 
 function toggleShuffle() {
@@ -187,13 +454,55 @@ function toggleRepeat() {
     }
 }
 
-function handleSongEnd() {
-    if (state.repeatMode === 2) {
-        audioPlayer.currentTime = 0;
-        audioPlayer.play();
-    } else {
-        nextSong();
-    }
+function handleSongEnd(){
+
+// repeat one
+
+if(
+state.repeatMode===2
+){
+
+audioPlayer.currentTime=0;
+
+audioPlayer.play();
+
+return;
+
+}
+
+
+// repeat playlist
+
+if(
+state.repeatMode===1
+){
+
+nextSong();
+
+return;
+
+}
+
+
+// normal
+
+if(
+state.currentSongIndex
+<
+songs.length-1
+){
+
+nextSong();
+
+}
+else{
+
+state.isPlaying=false;
+
+updatePlayButton();
+
+}
+
 }
 
 function setVolume(e) {
@@ -201,9 +510,25 @@ function setVolume(e) {
     audioPlayer.volume = state.volume / 100;
 }
 
-function seek(e) {
-    const seekTime = (e.target.value / 100) * audioPlayer.duration;
-    audioPlayer.currentTime = seekTime;
+function seek(e){
+
+if(
+audioPlayer.duration
+){
+
+audioPlayer.currentTime=
+
+(
+e.target.value
+/
+100
+)
+
+*
+audioPlayer.duration;
+
+}
+
 }
 
 // ========================================
@@ -211,45 +536,87 @@ function seek(e) {
 // ========================================
 
 function loadCurrentSong() {
-    const song = songs[state.currentSongIndex];
-    songTitle.textContent = song.title;
-    artistName.textContent = song.artist;
-    
-    // Update album image gradient based on mood
-    updateAlbumImageMood(song.mood);
-    
-    // Update background effects
-    updateBackgroundMood(song.mood);
-    
-    // Update lyrics
-    updateLyrics(song.lyrics);
-    
-    // Simulate audio URL (in real app, would be actual audio file)
-    // Using Audio API for generation
-    audioPlayer.src = generateAudioDataURL(song);
-    
-    updatePlayButton();
-}
 
-function generateAudioDataURL(song) {
-    // Create a simple sine wave audio for demonstration
-    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    const sampleRate = audioContext.sampleRate;
-    const duration = 180; // 3 minutes
-    const frameCount = sampleRate * duration;
-    
-    const audioBuffer = audioContext.createAudioBuffer(1, frameCount, sampleRate);
-    const channel = audioBuffer.getChannelData(0);
-    
-    // Generate simple music pattern
-    for (let i = 0; i < frameCount; i++) {
-        const t = i / sampleRate;
-        const frequency = 440 * Math.sin(t * 2);
-        channel[i] = Math.sin(frequency * t * 2 * Math.PI) * 0.1;
-    }
-    
-    // For demo, use a simple audio file or stream
-    return 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==';
+const song =
+songs[
+state.currentSongIndex
+];
+
+songTitle.textContent =
+song.title;
+
+artistName.textContent =
+song.artist;
+
+
+// REAL IMAGE
+
+albumImage.innerHTML =
+`
+<img
+src="${song.image}"
+alt="${song.title}"
+style="
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:24px;
+display:block;
+">
+`;
+
+
+// REAL AUDIO
+
+audioPlayer.pause();
+
+audioPlayer.src =
+song.audio;
+
+audioPlayer.load();
+
+
+// MOOD EFFECTS
+
+updateAlbumImageMood(
+song.mood
+);
+
+updateBackgroundMood(
+song.mood
+);
+
+
+// LYRICS
+
+updateLyrics(
+song.lyrics
+);
+
+
+// DURATION
+
+audioPlayer.onloadedmetadata =
+()=>{
+
+durationEl.textContent =
+formatTime(
+audioPlayer.duration
+);
+
+};
+
+
+// RESET BAR
+
+progressBar.value=0;
+
+currentTimeEl.textContent=
+"0:00";
+
+
+updatePlayButton();
+
 }
 
 function updatePlayButton() {
@@ -260,12 +627,39 @@ function updatePlayButton() {
     }
 }
 
-function updateProgress() {
-    if (audioPlayer.duration) {
-        const progress = (audioPlayer.currentTime / audioPlayer.duration) * 100;
-        progressBar.value = progress;
-        currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
-    }
+function updateProgress(){
+
+if(
+audioPlayer.duration &&
+!isNaN(audioPlayer.duration)
+){
+
+const percent=
+
+(
+audioPlayer.currentTime
+/
+audioPlayer.duration
+)
+
+*
+100;
+
+progressBar.value=
+percent;
+
+currentTimeEl.textContent=
+formatTime(
+audioPlayer.currentTime
+);
+
+durationEl.textContent=
+formatTime(
+audioPlayer.duration
+);
+
+}
+
 }
 
 function updateDuration() {
@@ -458,13 +852,20 @@ function createSongCard(song) {
     
     return card;
 }
+function playSong(index){
 
-function playSong(index) {
-    state.currentSongIndex = index;
-    loadCurrentSong();
-    audioPlayer.play();
-    state.isPlaying = true;
-    updatePlayButton();
+state.currentSongIndex =
+index;
+
+loadCurrentSong();
+
+audioPlayer.play();
+
+state.isPlaying =
+true;
+
+updatePlayButton();
+
 }
 
 // ========================================
